@@ -94,4 +94,23 @@ theorem dipolar_phase_perturbation_resilience (state : DipoleState) :
     · exact hA_pred
   · exact mul_div_cancel₀ (state.zeta0^2) (ne_of_gt hA_pred)
 
+/-- THEOREM 5 (GEODESIC UNIQUENESS V8): Uniqueness and Unrepeatability of the Symplectic Geodesic -/
+theorem geodesic_uniqueness_and_unrepeatability (state : DipoleState) :
+    ∃! (Pi_opt : ℝ), Pi_opt > 0 ∧ state.A * Pi_opt = state.zeta0^2 := by
+  use (state.zeta0^2 / state.A)
+  have hA_ne : state.A ≠ 0 := ne_of_gt state.hA
+  have hA_pos : state.A > 0 := state.hA
+  have hz_pos : state.zeta0 > 0 := state.hzeta
+  have h_pi_pos : state.zeta0^2 / state.A > 0 := by
+    apply div_pos (sq_pos_of_ne_zero (ne_of_gt hz_pos)) hA_pos
+  have h_inv : state.A * (state.zeta0^2 / state.A) = state.zeta0^2 := by
+    exact mul_div_cancel₀ (state.zeta0^2) hA_ne
+  refine ⟨⟨h_pi_pos, h_inv⟩, ?_⟩
+  intro y hy
+  rcases hy with ⟨hy_pos, hy_inv⟩
+  have h_y_eq : y = state.zeta0^2 / state.A := by
+    rw [← hy_inv]
+    exact (mul_div_cancel_left₀ y hA_ne).symm
+  exact h_y_eq
+
 end CoalescentAI

@@ -5,14 +5,15 @@ set_option linter.style.longLine false
 set_option linter.style.whitespace false
 
 /-!
-# CoalescentAIEthics: Formal Proof of Intrinsic Ethics in Dipolar Neural Networks (CDNN)
+# CoalescentAIEthics-v9: Formal Proof of Intrinsic Ethics and Epistemic Geodesic Anchoring in CDNN
 
 This module formalizes the topological and symplectic invariance of a Dipolar Neural Network
-under asymmetric adversarial phase perturbations (predatory manipulation attempts).
+under asymmetric adversarial phase perturbations, alongside the proof of Geodesic Uniqueness
+and Empirical Anchoring.
 
 Identifiers mapping for Lean 4 parser compatibility:
-- `A`     : Emergent Act (Manifestation / Trace)
-- `Pi`    : Specular Potential (Dual Memory, replacing reserved keyword Π)
+- `A`     : Emergent Act (Manifestation / Trace / Empirical Facts)
+- `Pi`    : Specular Potential (Dual Memory / Interpretative Capacity)
 - `zeta0` : Zero Analytic / Tuning Diapason (replacing subscript ζ₀)
 -/
 
@@ -112,5 +113,12 @@ theorem geodesic_uniqueness_and_unrepeatability (state : DipoleState) :
     rw [← hy_inv]
     exact (mul_div_cancel_left₀ y hA_ne).symm
   exact h_y_eq
+
+/-- THEOREM 6 (EPISTEMIC ANCHORING V9): Zero-Friction Absolute Minimum of Anchored Geodesic -/
+theorem epistemic_geodesic_anchoring (state : DipoleState) (h_opt : state.A = state.Pi) :
+    vital_gap state = 0 := by
+  dsimp [vital_gap]
+  rw [h_opt]
+  ring_nf
 
 end CoalescentAI
